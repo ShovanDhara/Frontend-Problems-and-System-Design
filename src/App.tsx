@@ -34,6 +34,8 @@ export function App() {
     window.history.replaceState({}, '', url);
     setProblemId(nextProblem);
     setPickedId(nextProblem);
+    setQuery('');
+    setActiveIndex(0);
     setSuggestionsOpen(false);
   }
 
@@ -103,14 +105,7 @@ export function App() {
   }
 
   function onSelectChange(nextProblem: string) {
-    setPickedId(nextProblem);
-    const nextIndex = suggestions.indexOf(nextProblem);
-    if (nextIndex >= 0) {
-      setActiveIndex(nextIndex);
-    }
-    if (!searching) {
-      selectProblem(nextProblem);
-    }
+    selectProblem(nextProblem);
   }
 
   return (
