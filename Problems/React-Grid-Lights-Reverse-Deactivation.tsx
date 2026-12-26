@@ -1,15 +1,26 @@
 // Problem: Grid lights
 // Click cells to turn them on. When every cell is on, turn them off in reverse click order.
+//
+// How it works:
+// `on` stores the click order. When the grid is full, reverse that list
+// and turn cells off one by one with timeouts.
 
 import { useState } from 'react';
 
 const SIZE = 4;
 
+/**
+ * A 2x2 grid that lights up on click and turns off in reverse order.
+ */
 export function GridLights() {
+  // Indexes of cells that are currently on, in click order.
   const [on, setOn] = useState([]);
+
+  // True while the reverse turn-off animation is running.
   const [busy, setBusy] = useState(false);
 
   function clickCell(index) {
+    // Ignore clicks during the animation, or on a cell that is already on.
     if (busy || on.includes(index)) return;
     const next = [...on, index];
     setOn(next);

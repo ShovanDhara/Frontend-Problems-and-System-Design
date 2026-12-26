@@ -5,16 +5,28 @@
 //   for each chunk of work:
 //     do a bit of work
 //     await yieldToMain()
+//
+// How it works:
+// setTimeout(..., 0) schedules a macrotask. Awaiting it lets the browser
+// finish the current work, paint, and then continue the loop.
 
+/**
+ * Gives control back to the browser for one turn of the event loop.
+ */
 function yieldToMain() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
+/**
+ * Processes items, yielding after every two items.
+ */
 async function processItems(items) {
   const processed = [];
 
   for (let i = 0; i < items.length; i++) {
     processed.push(items[i]);
+
+    // After a small chunk, pause so the page stays responsive.
     if ((i + 1) % 2 === 0) {
       await yieldToMain();
     }

@@ -7,16 +7,28 @@
 //   init();
 //   init();
 //   // setup prints once
+//
+// How it works:
+// A flag remembers whether `fn` already ran. The first result is stored and reused.
 
+/**
+ * Returns a function that calls `fn` only once.
+ */
 function once(fn) {
+  // False until the wrapped function has been invoked.
   let called = false;
+
+  // Holds the value from the first successful call.
   let result;
 
   return function (...args) {
     if (!called) {
       called = true;
+      // apply keeps the original `this` and arguments from the first call.
       result = fn.apply(this, args);
     }
+
+    // Later calls skip `fn` and return the saved result.
     return result;
   };
 }

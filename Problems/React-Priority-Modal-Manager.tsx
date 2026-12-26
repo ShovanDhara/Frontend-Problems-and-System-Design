@@ -1,8 +1,16 @@
 // Problem: Modal
 // Open a modal. Close it with the button, Escape, or the backdrop.
+//
+// How it works:
+// `open` decides whether the overlay is rendered.
+// Escape is handled with a window listener. Backdrop clicks close the modal.
+// Clicks inside the dialog call stopPropagation so they do not close it.
 
 import { useEffect, useState } from 'react';
 
+/**
+ * A simple modal with button, Escape, and backdrop close actions.
+ */
 export function ModalDemo() {
   const [open, setOpen] = useState(false);
 
@@ -11,6 +19,8 @@ export function ModalDemo() {
       if (event.key === 'Escape') setOpen(false);
     }
     window.addEventListener('keydown', onKey);
+
+    // Clean up the listener when the component unmounts.
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 

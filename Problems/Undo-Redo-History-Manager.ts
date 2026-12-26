@@ -5,7 +5,14 @@
 //   history.push('a'); history.push('b');
 //   undo → 'a'
 //   redo → 'b'
+//
+// How it works:
+// `past` is a stack of previous values. `future` stores values that were undone.
+// A new push clears `future`, because redo is no longer valid.
 
+/**
+ * Keeps undo and redo stacks around the current value.
+ */
 class History {
   constructor(start) {
     this.past = [];
@@ -13,12 +20,20 @@ class History {
     this.future = [];
   }
 
+  /**
+   * Records a new current value.
+   */
   push(value) {
     this.past.push(this.present);
     this.present = value;
+
+    // A fresh edit invalidates the redo stack.
     this.future = [];
   }
 
+  /**
+   * Moves one step backward, if there is history.
+   */
   undo() {
     if (this.past.length === 0) return this.present;
     this.future.push(this.present);
@@ -26,6 +41,9 @@ class History {
     return this.present;
   }
 
+  /**
+   * Moves one step forward after an undo.
+   */
   redo() {
     if (this.future.length === 0) return this.present;
     this.past.push(this.present);

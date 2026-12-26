@@ -3,12 +3,21 @@
 //
 // Example:
 //   getByClassName(root, 'item')
+//
+// How it works:
+// Walk the DOM tree. If a node has the class, keep it, then visit its children.
 
+/**
+ * Returns every descendant of `root` that includes `className`.
+ * The root itself is checked too.
+ */
 function getByClassName(root, className) {
   const found = [];
 
   function walk(node) {
     if (node.classList.contains(className)) found.push(node);
+
+    // children is the element-only child list, so text nodes are skipped.
     for (const child of node.children) walk(child);
   }
 

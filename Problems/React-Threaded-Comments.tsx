@@ -1,5 +1,9 @@
 // Problem: Threaded comments
 // Show comments and replies. Add a reply under a comment.
+//
+// How it works:
+// Comments are a tree. Comment renders itself for each reply.
+// addReply walks the tree and returns a new tree with the reply inserted.
 
 import { useState } from 'react';
 
@@ -11,6 +15,9 @@ const INITIAL = [
   },
 ];
 
+/**
+ * Renders one comment, its reply box, and nested replies.
+ */
 function Comment({ comment, onReply }) {
   const [draft, setDraft] = useState('');
 
@@ -35,6 +42,9 @@ function Comment({ comment, onReply }) {
   );
 }
 
+/**
+ * Returns a new comment tree with `text` added under `parentId`.
+ */
 function addReply(comments, parentId, text) {
   return comments.map((comment) => {
     if (comment.id === parentId) {
@@ -43,10 +53,15 @@ function addReply(comments, parentId, text) {
         replies: [...comment.replies, { id: Date.now(), text, replies: [] }],
       };
     }
+
+    // Keep looking in nested replies.
     return { ...comment, replies: addReply(comment.replies, parentId, text) };
   });
 }
 
+/**
+ * Holds the comment tree and wires reply actions back into state.
+ */
 export function ThreadedComments() {
   const [comments, setComments] = useState(INITIAL);
 

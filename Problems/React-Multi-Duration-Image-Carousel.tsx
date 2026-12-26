@@ -1,10 +1,17 @@
 // Problem: Carousel
 // Show one slide at a time. Next / previous change the slide.
+//
+// How it works:
+// `index` is the current slide. Next adds 1, Prev subtracts 1.
+// `% SLIDES.length` wraps around from the last slide to the first.
 
 import { useState } from 'react';
 
 const SLIDES = ['Sunrise', 'Forest', 'Ocean'];
 
+/**
+ * A simple previous / next image carousel.
+ */
 export function Carousel() {
   const [index, setIndex] = useState(0);
 

@@ -4,15 +4,25 @@
 //
 // Example:
 //   9-10 and 9:30-10:30 overlap → two columns
+//
+// How it works:
+// Sort by start time. Place each event in the first free column among
+// events that overlap it. Then set `columns` to the width of that overlap group.
 
+/**
+ * Assigns a column and column count to each calendar event.
+ */
 function layoutEvents(events) {
   const sorted = [...events].sort((a, b) => a.start - b.start);
   const placed = [];
 
   for (const event of sorted) {
+    // Events already placed that overlap this one.
     const overlapping = placed.filter(
       (other) => event.start < other.end && event.end > other.start,
     );
+
+    // Columns already taken by those overlapping events.
     const used = new Set(overlapping.map((other) => other.column));
     let column = 0;
     while (used.has(column)) column++;
@@ -20,6 +30,7 @@ function layoutEvents(events) {
     placed.push({ ...event, column, columns: 1 });
   }
 
+  // After placement, each overlap group needs enough columns for its widest point.
   for (const event of placed) {
     const group = placed.filter((other) => event.start < other.end && event.end > other.start);
     event.columns = Math.max(...group.map((other) => other.column)) + 1;

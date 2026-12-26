@@ -1,6 +1,6 @@
 # Problems
 
-Each file is one problem. The comment at the top says what to build. A tiny demo at the bottom shows the result.
+Each file is one problem. Comments explain the problem and how the solution works. A tiny demo at the bottom shows the result.
 
 ```bash
 vp dev

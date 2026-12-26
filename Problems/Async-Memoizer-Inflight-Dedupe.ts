@@ -4,7 +4,14 @@
 // Example:
 //   const load = memoizeAsync(fetchUser);
 //   load(1); load(1); // fetchUser runs once
+//
+// How it works:
+// Store the promise itself, not only the resolved value.
+// A second call with the same arguments returns the in-flight promise.
 
+/**
+ * Memoizes an async function and dedupes overlapping calls.
+ */
 function memoizeAsync(fn) {
   const cache = new Map();
 
@@ -14,6 +21,7 @@ function memoizeAsync(fn) {
       return cache.get(key);
     }
 
+    // Cache the promise immediately so a second call can reuse it.
     const promise = fn(...args);
     cache.set(key, promise);
     return promise;

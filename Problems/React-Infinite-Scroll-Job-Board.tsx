@@ -1,11 +1,18 @@
 // Problem: Infinite scroll
 // Show a list. When the user clicks Load more, append the next page.
+//
+// How it works:
+// `count` is how many jobs are visible. Load more increases that count
+// by one page until every job is shown.
 
 import { useState } from 'react';
 
 const ALL_JOBS = Array.from({ length: 12 }, (_, i) => `Job ${i + 1}`);
 const PAGE = 4;
 
+/**
+ * Shows jobs a page at a time.
+ */
 export function JobBoard() {
   const [count, setCount] = useState(PAGE);
   const jobs = ALL_JOBS.slice(0, count);

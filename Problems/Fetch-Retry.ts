@@ -3,11 +3,18 @@
 //
 // Example:
 //   await fetchWithRetry('/api', 3)
+//
+// How it works:
+// Loop through attempts. On failure, wait with exponential backoff
+// (50ms, 100ms, 200ms, ...) and try again. After the last failure, throw.
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * Fetches `url`, retrying failed attempts.
+ */
 async function fetchWithRetry(url, retries = 3) {
   let lastError;
 
@@ -19,6 +26,7 @@ async function fetchWithRetry(url, retries = 3) {
     } catch (error) {
       lastError = error;
       if (attempt < retries) {
+        // Wait longer after each failed attempt.
         await sleep(50 * 2 ** attempt);
       }
     }

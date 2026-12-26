@@ -4,10 +4,21 @@
 // Example:
 //   start A (slow), then B (fast)
 //   B finishes first, but A’s callback still runs first
+//
+// How it works:
+// Give each task an increasing id. Store finished results by id.
+// Only run callbacks when the next expected id is ready.
 
+/**
+ * Returns a runner that keeps callback order, even if tasks finish early.
+ */
 function createOrderedQueue() {
   let nextId = 0;
+
+  // The next callback that is allowed to run.
   let nextToRun = 0;
+
+  // Finished results waiting for earlier tasks.
   const finished = new Map();
 
   return function run(task, callback) {
@@ -16,6 +27,7 @@ function createOrderedQueue() {
     task().then((result) => {
       finished.set(id, result);
 
+      // Drain every result that is now next in line.
       while (finished.has(nextToRun)) {
         callback(finished.get(nextToRun));
         finished.delete(nextToRun);

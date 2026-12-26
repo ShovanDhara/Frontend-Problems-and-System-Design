@@ -4,11 +4,22 @@
 //
 // Example:
 //   h('p', {}, ['hello']) → <p>hello</p>
+//
+// How it works:
+// h() creates a plain object description.
+// render() turns that description into real nodes.
+// update() replaces the old DOM with a newly rendered tree.
 
+/**
+ * Creates a virtual node.
+ */
 function h(type, props, children) {
   return { type, props, children };
 }
 
+/**
+ * Turns a virtual node, or a text string, into a real DOM node.
+ */
 function render(vnode) {
   if (typeof vnode === 'string') return document.createTextNode(vnode);
 
@@ -20,6 +31,10 @@ function render(vnode) {
   return el;
 }
 
+/**
+ * Replaces the first child of `parent` with a newly rendered tree.
+ * This tiny version re-renders instead of computing a full diff.
+ */
 function update(parent, oldNode, newNode) {
   parent.replaceChild(render(newNode), parent.childNodes[0] ?? render(oldNode));
 }

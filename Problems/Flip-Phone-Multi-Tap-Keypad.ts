@@ -4,6 +4,10 @@
 //
 // Example:
 //   taps: 2, 2, pause, 2 → "ba"
+//
+// How it works:
+// Repeated taps on the same key replace the last letter.
+// A pause or a different key commits the current letter and starts a new one.
 
 const KEYS = {
   2: 'abc',
@@ -16,6 +20,9 @@ const KEYS = {
   9: 'wxyz',
 };
 
+/**
+ * Converts a list of keypad taps into text.
+ */
 function typeMessage(taps) {
   let text = '';
   let lastKey = null;
@@ -23,12 +30,14 @@ function typeMessage(taps) {
 
   for (const tap of taps) {
     if (tap === 'pause') {
+      // Pause ends the current letter so the next tap starts a new one.
       lastKey = null;
       count = 0;
       continue;
     }
 
     if (tap === lastKey) {
+      // Same key again: cycle to the next letter on that key.
       count++;
       text = text.slice(0, -1);
     } else {

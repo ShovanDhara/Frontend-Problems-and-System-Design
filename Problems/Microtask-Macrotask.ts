@@ -5,15 +5,22 @@
 //   1. sync
 //   2. promise
 //   3. timeout
+//
+// How it works:
+// Synchronous code runs first. Then the microtask queue (Promises) drains.
+// Only after that does the browser run macrotasks such as setTimeout.
 
 const order = [];
 
+// This runs immediately, as normal synchronous code.
 order.push('1. sync');
 
+// Promise callbacks are microtasks, so they run before any timer.
 void Promise.resolve().then(() => {
   order.push('2. promise');
 });
 
+// setTimeout is a macrotask. Await it so the demo can print the final order.
 await new Promise((resolve) => {
   setTimeout(() => {
     order.push('3. timeout');

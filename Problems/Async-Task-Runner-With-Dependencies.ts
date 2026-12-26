@@ -5,15 +5,25 @@
 // Example:
 //   A and B can run together
 //   C waits for A and B
+//
+// How it works:
+// Starting every task at once is fine because each task first awaits its deps.
+// A Map remembers finished tasks so the same dependency is not run twice.
 
+/**
+ * Runs tasks after their dependencies. Returns the finish order.
+ */
 async function runTasks(tasks) {
   const done = new Map();
   const order = [];
 
   async function run(id) {
+    // Reuse a task that already finished.
     if (done.has(id)) return done.get(id);
 
     const task = tasks[id];
+
+    // Wait for every dependency before running this task.
     await Promise.all(task.deps.map(run));
     order.push(id);
     const result = task.run();

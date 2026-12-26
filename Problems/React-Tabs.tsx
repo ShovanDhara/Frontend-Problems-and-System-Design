@@ -4,6 +4,10 @@
 // Example:
 //   Overview | Features
 //   [overview content]
+//
+// How it works:
+// `active` stores the selected tab id. Clicking a button updates that id.
+// The panel text comes from the matching tab object.
 
 import { useState } from 'react';
 
@@ -13,7 +17,11 @@ const TABS = [
   { id: 'settings', label: 'Settings', body: 'This is settings.' },
 ];
 
+/**
+ * Renders tab buttons and the panel for the active tab.
+ */
 export function Tabs() {
+  // Start on the first tab.
   const [active, setActive] = useState('overview');
   const current = TABS.find((tab) => tab.id === active);
 

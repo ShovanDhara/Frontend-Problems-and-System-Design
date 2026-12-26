@@ -1,5 +1,9 @@
 // Problem: File explorer
 // Show a nested folder tree. Click a folder to expand or collapse it.
+//
+// How it works:
+// Node renders one file or folder. Folders keep their own open/closed state
+// and render child Node components when expanded.
 
 import { useState } from 'react';
 
@@ -14,6 +18,9 @@ const TREE = {
   ],
 };
 
+/**
+ * Renders one tree node. Folders can expand and collapse.
+ */
 function Node({ node }) {
   const [open, setOpen] = useState(true);
   const isFolder = Boolean(node.children);
@@ -30,6 +37,9 @@ function Node({ node }) {
   );
 }
 
+/**
+ * Starts the tree from the root folder.
+ */
 export function FileExplorer() {
   return <Node node={TREE} />;
 }

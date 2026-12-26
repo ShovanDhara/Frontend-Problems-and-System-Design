@@ -1,10 +1,17 @@
 // Problem: Progress bars with a limit
 // Click to add a bar. Only 2 bars can run at once. Extra bars wait in a queue.
+//
+// How it works:
+// One interval updates every bar. On each tick, only the first two unfinished
+// bars advance. Later bars stay at 0 until a running bar finishes.
 
 import { useEffect, useState } from 'react';
 
 const LIMIT = 2;
 
+/**
+ * Shows progress bars that run with a concurrency limit.
+ */
 export function ProgressBars() {
   const [bars, setBars] = useState([]);
 
@@ -17,7 +24,10 @@ export function ProgressBars() {
       setBars((current) => {
         let running = 0;
         return current.map((bar) => {
+          // Finished bars stay at 100 and do not use a slot.
           if (bar.progress >= 100) return bar;
+
+          // Extra unfinished bars wait until a running bar completes.
           if (running >= LIMIT) return bar;
           running++;
           return { ...bar, progress: Math.min(100, bar.progress + 10) };

@@ -214,10 +214,6 @@ class FileSystem {
   }
 }
 
-// ==========================================
-// TEST CASES
-// ==========================================
-
 const fs = new FileSystem();
 
 // Create hierarchical paths.

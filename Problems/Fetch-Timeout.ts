@@ -3,7 +3,14 @@
 //
 // Example:
 //   await fetchWithTimeout('/api', 1000)
+//
+// How it works:
+// AbortController can cancel fetch. A timer calls abort() if the request
+// is still running. The timer is always cleared in finally.
 
+/**
+ * Fetches `url` and aborts if it takes longer than `timeout` ms.
+ */
 async function fetchWithTimeout(url, timeout) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
@@ -16,6 +23,7 @@ async function fetchWithTimeout(url, timeout) {
     }
     throw error;
   } finally {
+    // The request finished, so the timeout is no longer needed.
     clearTimeout(timer);
   }
 }

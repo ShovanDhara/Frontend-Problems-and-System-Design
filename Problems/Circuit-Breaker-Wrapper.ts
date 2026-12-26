@@ -3,7 +3,15 @@
 // Then allow one trial call. If it works, start calling again.
 //
 // States: closed → open → half-open → closed
+//
+// How it works:
+// closed: calls go through.
+// open: calls fail immediately until the cooldown ends.
+// half-open: one trial call decides whether to close or open again.
 
+/**
+ * Wraps `fn` so repeated failures trip the circuit.
+ */
 function createCircuitBreaker(fn, { failLimit = 2, cooldown = 50 } = {}) {
   let failures = 0;
   let openedAt = 0;
@@ -11,12 +19,17 @@ function createCircuitBreaker(fn, { failLimit = 2, cooldown = 50 } = {}) {
 
   return async function (...args) {
     if (state === 'open') {
+      // Still cooling down, so refuse the call.
       if (Date.now() - openedAt < cooldown) throw new Error('circuit open');
+
+      // Cooldown finished. Allow one trial call.
       state = 'half-open';
     }
 
     try {
       const result = await fn(...args);
+
+      // Success resets the breaker.
       failures = 0;
       state = 'closed';
       return result;
@@ -46,6 +59,7 @@ for (const step of [1, 2, 3]) {
   }
 }
 
+// Wait for cooldown, then let the API succeed.
 await new Promise((resolve) => setTimeout(resolve, 60));
 shouldFail = false;
 output.push({ step: 'retry', result: await callApi() });

@@ -4,9 +4,19 @@
 // Example:
 //   deepEqual({ a: 1 }, { a: 1 }) → true
 //   deepEqual({ a: 1 }, { a: 2 }) → false
+//
+// How it works:
+// Same reference or same primitive → equal.
+// Objects must have the same keys, and each nested value must also be equal.
 
+/**
+ * Returns true when `a` and `b` have the same nested structure and values.
+ */
 function deepEqual(a, b) {
+  // Covers identical primitives and the same object reference.
   if (a === b) return true;
+
+  // After the === check, null or a non-object cannot match.
   if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) {
     return false;
   }
@@ -15,6 +25,7 @@ function deepEqual(a, b) {
   const keysB = Object.keys(b);
   if (keysA.length !== keysB.length) return false;
 
+  // Every key on `a` must exist on `b` with a deeply equal value.
   return keysA.every((key) => deepEqual(a[key], b[key]));
 }
 

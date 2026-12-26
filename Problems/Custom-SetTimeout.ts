@@ -4,20 +4,32 @@
 // Example:
 //   const id = customSetTimeout(() => console.log('hi'), 50);
 //   customClearTimeout(id);
+//
+// How it works:
+// Wrap the native timer and remember its id in a Map.
+// Clearing looks up the native id and cancels that timer.
 
 const timers = new Map();
 let nextId = 1;
 
+/**
+ * Schedules `callback` after `delay` ms and returns a custom timer id.
+ */
 function customSetTimeout(callback, delay) {
   const id = nextId++;
   const nativeId = setTimeout(() => {
     callback();
     timers.delete(id);
   }, delay);
+
+  // Remember the native id so we can cancel this timer later.
   timers.set(id, nativeId);
   return id;
 }
 
+/**
+ * Cancels one custom timer.
+ */
 function customClearTimeout(id) {
   const nativeId = timers.get(id);
   if (nativeId === undefined) return;
@@ -25,6 +37,9 @@ function customClearTimeout(id) {
   timers.delete(id);
 }
 
+/**
+ * Cancels every timer created by customSetTimeout.
+ */
 function clearAllTimeouts() {
   for (const nativeId of timers.values()) clearTimeout(nativeId);
   timers.clear();

@@ -4,13 +4,21 @@
 //
 // Example:
 //   await mapAsyncLimit([1, 2, 3], fetchItem, 2)
+//
+// How it works:
+// Start `limit` workers. Each worker takes the next unused index,
+// waits for that mapper call, and stores the result at the same index.
 
+/**
+ * Maps over `items` with at most `limit` async calls in flight.
+ */
 async function mapAsyncLimit(items, mapper, limit) {
   const results = Array.from({ length: items.length });
   let nextIndex = 0;
 
   async function worker() {
     while (nextIndex < items.length) {
+      // Claim the next index before awaiting, so workers do not collide.
       const index = nextIndex++;
       results[index] = await mapper(items[index], index);
     }
