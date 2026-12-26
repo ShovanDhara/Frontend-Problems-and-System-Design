@@ -1,0 +1,36 @@
+// Problem: Ordered async callbacks
+// Async work can finish out of order. Fire callbacks in the order they were started.
+//
+// Example:
+//   start A (slow), then B (fast)
+//   B finishes first, but A’s callback still runs first
+
+function createOrderedQueue() {
+  let nextId = 0;
+  let nextToRun = 0;
+  const finished = new Map();
+
+  return function run(task, callback) {
+    const id = nextId++;
+
+    task().then((result) => {
+      finished.set(id, result);
+
+      while (finished.has(nextToRun)) {
+        callback(finished.get(nextToRun));
+        finished.delete(nextToRun);
+        nextToRun++;
+      }
+    });
+  };
+}
+
+function delay(value, ms) {
+  return () => new Promise((resolve) => setTimeout(() => resolve(value), ms));
+}
+
+const run = createOrderedQueue();
+run(delay('A', 40), (value) => console.log(value));
+run(delay('B', 10), (value) => console.log(value));
+
+await new Promise((resolve) => setTimeout(resolve, 60));

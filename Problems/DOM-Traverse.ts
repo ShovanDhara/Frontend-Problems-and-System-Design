@@ -1,0 +1,28 @@
+// Problem: DOM traverse
+// Walk every element under a root node.
+// DFS = go deep first. BFS = go level by level.
+
+function dfs(root, visit) {
+  visit(root);
+  for (const child of root.children) dfs(child, visit);
+}
+
+function bfs(root, visit) {
+  const queue = [root];
+  while (queue.length) {
+    const node = queue.shift();
+    visit(node);
+    queue.push(...node.children);
+  }
+}
+
+const root = document.createElement('div');
+root.innerHTML = '<section><p>a</p><p>b</p></section><span>c</span>';
+
+const dfsTags = [];
+const bfsTags = [];
+dfs(root, (el) => dfsTags.push(el.tagName));
+bfs(root, (el) => bfsTags.push(el.tagName));
+
+console.log('dfs', dfsTags.join(' '));
+console.log('bfs', bfsTags.join(' '));
