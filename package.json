@@ -1,0 +1,25 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "A comprehensive collection of frontend interview coding problems with thoroughly commented TypeScript/React solutions. Each file is self-contained and follows a consistent format with clear JSDoc documentation and explanatory comments.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShovanDhara/Frontend-Problems-and-System-Design.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ShovanDhara/Frontend-Problems-and-System-Design/issues"
+  },
+  "homepage": "https://github.com/ShovanDhara/Frontend-Problems-and-System-Design#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
