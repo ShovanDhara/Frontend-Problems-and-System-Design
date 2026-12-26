@@ -26,6 +26,13 @@ function classnames(...args) {
   return names.filter(Boolean).join(' ');
 }
 
-console.log(classnames('btn', 'primary'));
-console.log(classnames('btn', { active: true, hidden: false }));
-console.log(classnames(['btn', ['lg']], null, 'wide'));
+const examples = [
+  ['btn', 'primary'],
+  ['btn', { active: true, hidden: false }],
+  [['btn', ['lg']], null, 'wide'],
+];
+
+console.log('Input');
+console.log(examples);
+console.log('Output');
+console.log(examples.map((args) => classnames(...args)));

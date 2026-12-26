@@ -11,11 +11,12 @@ function delay(ms) {
 class Driver {
   constructor() {
     this.steps = [];
+    this.log = [];
   }
 
   pick(name) {
     this.steps.push(async () => {
-      console.log('pick', name);
+      this.log.push(`pick ${name}`);
       await delay(10);
     });
     return this;
@@ -23,7 +24,7 @@ class Driver {
 
   drive(place) {
     this.steps.push(async () => {
-      console.log('drive', place);
+      this.log.push(`drive ${place}`);
       await delay(10);
     });
     return this;
@@ -31,7 +32,7 @@ class Driver {
 
   drop() {
     this.steps.push(async () => {
-      console.log('drop');
+      this.log.push('drop');
       await delay(10);
     });
     return this;
@@ -42,4 +43,10 @@ class Driver {
   }
 }
 
-await new Driver().pick('Ada').drive('airport').drop().run();
+const driver = new Driver();
+await driver.pick('Ada').drive('airport').drop().run();
+
+console.log('Input');
+console.log(['pick Ada', 'drive airport', 'drop']);
+console.log('Output');
+console.log(driver.log);

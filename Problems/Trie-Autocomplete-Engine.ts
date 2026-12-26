@@ -38,7 +38,12 @@ class Trie {
 }
 
 const trie = new Trie();
-trie.insert('cat');
-trie.insert('car');
-trie.insert('dog');
-console.log(trie.search('ca'));
+const words = ['cat', 'car', 'dog'];
+const prefix = 'ca';
+
+for (const word of words) trie.insert(word);
+
+console.log('Input');
+console.log({ words, prefix });
+console.log('Output');
+console.log(trie.search(prefix));

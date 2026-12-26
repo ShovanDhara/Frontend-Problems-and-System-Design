@@ -43,5 +43,13 @@ function typeMessage(taps) {
   return text;
 }
 
-console.log(typeMessage(['2', '2', 'pause', '2'])); // ba
-console.log(typeMessage(['4', '4', '4'])); // i
+const first = ['2', '2', 'pause', '2'];
+const second = ['4', '4', '4'];
+
+console.log('Input');
+console.log({ first, second });
+console.log('Output');
+console.log({
+  first: typeMessage(first),
+  second: typeMessage(second),
+});

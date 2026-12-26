@@ -29,8 +29,14 @@ function delay(value, ms) {
   return () => new Promise((resolve) => setTimeout(() => resolve(value), ms));
 }
 
+const output = [];
 const run = createOrderedQueue();
-run(delay('A', 40), (value) => console.log(value));
-run(delay('B', 10), (value) => console.log(value));
+run(delay('A', 40), (value) => output.push(value));
+run(delay('B', 10), (value) => output.push(value));
 
 await new Promise((resolve) => setTimeout(resolve, 60));
+
+console.log('Input');
+console.log(['A (slow)', 'B (fast)']);
+console.log('Output');
+console.log(output);

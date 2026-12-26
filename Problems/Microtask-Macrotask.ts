@@ -6,15 +6,22 @@
 //   2. promise
 //   3. timeout
 
-console.log('1. sync');
+const order = [];
+
+order.push('1. sync');
 
 void Promise.resolve().then(() => {
-  console.log('2. promise');
+  order.push('2. promise');
 });
 
 await new Promise((resolve) => {
   setTimeout(() => {
-    console.log('3. timeout');
+    order.push('3. timeout');
     resolve();
   }, 0);
 });
+
+console.log('Input');
+console.log(['sync log', 'promise log', 'timeout log']);
+console.log('Output');
+console.log(order);

@@ -17,10 +17,12 @@ function deepClone(value) {
   return copy;
 }
 
-const original = { user: { name: 'Ada' }, tags: ['js'] };
-const copy = deepClone(original);
+const input = { user: { name: 'Ada' }, tags: ['js'] };
+const copy = deepClone(input);
 copy.user.name = 'Lin';
 copy.tags.push('ts');
 
-console.log(original);
+console.log('Input');
+console.log(input);
+console.log('Output');
 console.log(copy);

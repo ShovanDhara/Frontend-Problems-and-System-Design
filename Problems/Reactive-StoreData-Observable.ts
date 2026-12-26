@@ -27,7 +27,13 @@ class Store {
   }
 }
 
+const updates = [];
 const store = new Store();
-store.subscribe('name', (value) => console.log('name is', value));
+store.subscribe('name', (value) => updates.push(value));
 store.set('name', 'Ada');
 store.set('name', 'Lin');
+
+console.log('Input');
+console.log(['Ada', 'Lin']);
+console.log('Output');
+console.log(updates);

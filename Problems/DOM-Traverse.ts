@@ -16,13 +16,16 @@ function bfs(root, visit) {
   }
 }
 
+const html = '<section><p>a</p><p>b</p></section><span>c</span>';
 const root = document.createElement('div');
-root.innerHTML = '<section><p>a</p><p>b</p></section><span>c</span>';
+root.innerHTML = html;
 
 const dfsTags = [];
 const bfsTags = [];
 dfs(root, (el) => dfsTags.push(el.tagName));
 bfs(root, (el) => bfsTags.push(el.tagName));
 
-console.log('dfs', dfsTags.join(' '));
-console.log('bfs', bfsTags.join(' '));
+console.log('Input');
+console.log(html);
+console.log('Output');
+console.log({ dfs: dfsTags, bfs: bfsTags });

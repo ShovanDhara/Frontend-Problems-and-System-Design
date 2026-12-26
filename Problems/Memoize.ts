@@ -12,7 +12,6 @@ function memoize(fn) {
   return function (...args) {
     const key = JSON.stringify(args);
     if (cache.has(key)) {
-      console.log('cache hit', key);
       return cache.get(key);
     }
     const result = fn.apply(this, args);
@@ -22,6 +21,12 @@ function memoize(fn) {
 }
 
 const add = memoize((a, b) => a + b);
-console.log(add(1, 2));
-console.log(add(1, 2));
-console.log(add(2, 3));
+
+console.log('Input');
+console.log([
+  [1, 2],
+  [1, 2],
+  [2, 3],
+]);
+console.log('Output');
+console.log([add(1, 2), add(1, 2), add(2, 3)]);

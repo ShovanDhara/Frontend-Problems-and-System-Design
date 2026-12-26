@@ -37,5 +37,8 @@ class History {
 const history = new History('empty');
 history.push('hello');
 history.push('hello world');
-console.log(history.undo());
-console.log(history.redo());
+
+console.log('Input');
+console.log(['push hello', 'push hello world', 'undo', 'redo']);
+console.log('Output');
+console.log({ undo: history.undo(), redo: history.redo() });

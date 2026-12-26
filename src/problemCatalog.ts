@@ -7,6 +7,14 @@ const modules = import.meta.glob<ProblemModule>([
   '../System Design/**/*.{ts,tsx,js,jsx}',
 ]);
 
+const sources = import.meta.glob<string>(
+  ['../Problems/**/*.{ts,tsx,js,jsx}', '../System Design/**/*.{ts,tsx,js,jsx}'],
+  {
+    query: '?raw',
+    import: 'default',
+  },
+);
+
 export function listProblems(): string[] {
   return Object.keys(modules)
     .map((path) => path.replace(/^\.\.\//, ''))
@@ -15,6 +23,16 @@ export function listProblems(): string[] {
 
 export function loadProblem(id: string): Promise<ProblemModule> {
   const loader = modules[`../${id}`];
+
+  if (!loader) {
+    return Promise.reject(new Error(`Unknown problem: ${id}`));
+  }
+
+  return loader();
+}
+
+export function loadProblemSource(id: string): Promise<string> {
+  const loader = sources[`../${id}`];
 
   if (!loader) {
     return Promise.reject(new Error(`Unknown problem: ${id}`));

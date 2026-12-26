@@ -18,5 +18,16 @@ function deepEqual(a, b) {
   return keysA.every((key) => deepEqual(a[key], b[key]));
 }
 
-console.log(deepEqual({ a: 1, b: [2] }, { a: 1, b: [2] }));
-console.log(deepEqual({ a: 1 }, { a: 2 }));
+const same = [
+  { a: 1, b: [2] },
+  { a: 1, b: [2] },
+];
+const different = [{ a: 1 }, { a: 2 }];
+
+console.log('Input');
+console.log({ same, different });
+console.log('Output');
+console.log({
+  same: deepEqual(same[0], same[1]),
+  different: deepEqual(different[0], different[1]),
+});

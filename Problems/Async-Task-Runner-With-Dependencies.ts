@@ -8,23 +8,30 @@
 
 async function runTasks(tasks) {
   const done = new Map();
+  const order = [];
 
   async function run(id) {
     if (done.has(id)) return done.get(id);
 
     const task = tasks[id];
     await Promise.all(task.deps.map(run));
-    console.log('run', id);
+    order.push(id);
     const result = task.run();
     done.set(id, result);
     return result;
   }
 
   await Promise.all(Object.keys(tasks).map(run));
+  return order;
 }
 
-await runTasks({
+const input = {
   A: { deps: [], run: () => 'A' },
   B: { deps: [], run: () => 'B' },
   C: { deps: ['A', 'B'], run: () => 'C' },
-});
+};
+
+console.log('Input');
+console.log({ A: [], B: [], C: ['A', 'B'] });
+console.log('Output');
+console.log(await runTasks(input));

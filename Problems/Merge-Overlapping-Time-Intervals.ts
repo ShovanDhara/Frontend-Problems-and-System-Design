@@ -17,10 +17,13 @@ function mergeIntervals(intervals) {
   return merged;
 }
 
-console.log(
-  mergeIntervals([
-    [1, 3],
-    [2, 6],
-    [8, 10],
-  ]),
-);
+const input = [
+  [1, 3],
+  [2, 6],
+  [8, 10],
+];
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(mergeIntervals(input));

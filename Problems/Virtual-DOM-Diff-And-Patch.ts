@@ -27,8 +27,12 @@ function update(parent, oldNode, newNode) {
 const host = document.createElement('div');
 const first = h('p', { id: 'msg' }, ['hello']);
 host.appendChild(render(first));
-console.log(host.innerHTML);
+const before = host.innerHTML;
 
 const second = h('p', { id: 'msg' }, ['hello world']);
 update(host, first, second);
-console.log(host.innerHTML);
+
+console.log('Input');
+console.log({ first, second });
+console.log('Output');
+console.log({ before, after: host.innerHTML });

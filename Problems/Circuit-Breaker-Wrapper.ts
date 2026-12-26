@@ -37,14 +37,20 @@ const callApi = createCircuitBreaker(async () => {
   return 'ok';
 });
 
+const output = [];
 for (const step of [1, 2, 3]) {
   try {
-    console.log(step, await callApi());
+    output.push({ step, result: await callApi() });
   } catch (error) {
-    console.log(step, error.message);
+    output.push({ step, error: error.message });
   }
 }
 
 await new Promise((resolve) => setTimeout(resolve, 60));
 shouldFail = false;
-console.log('retry', await callApi());
+output.push({ step: 'retry', result: await callApi() });
+
+console.log('Input');
+console.log(['fail', 'fail', 'fail', 'wait', 'success']);
+console.log('Output');
+console.log(output);

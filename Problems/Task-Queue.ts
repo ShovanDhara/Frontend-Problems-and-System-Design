@@ -37,13 +37,15 @@ class TaskQueue {
 function wait(label, ms) {
   return () =>
     new Promise((resolve) => {
-      console.log('start', label);
-      setTimeout(() => {
-        console.log('end', label);
-        resolve(label);
-      }, ms);
+      setTimeout(() => resolve(label), ms);
     });
 }
 
+const input = ['a', 'b', 'c'];
 const queue = new TaskQueue(2);
-await Promise.all([queue.add(wait('a', 30)), queue.add(wait('b', 30)), queue.add(wait('c', 30))]);
+const output = await Promise.all(input.map((label) => queue.add(wait(label, 30))));
+
+console.log('Input');
+console.log({ tasks: input, limit: 2 });
+console.log('Output');
+console.log(output);

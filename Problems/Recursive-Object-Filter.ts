@@ -22,4 +22,9 @@ function filterObject(value, keep) {
   return keep(value) ? value : undefined;
 }
 
-console.log(filterObject({ a: 1, b: { c: 2, d: 0 } }, (value) => value > 1));
+const input = { a: 1, b: { c: 2, d: 0 } };
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(filterObject(input, (value) => value > 1));

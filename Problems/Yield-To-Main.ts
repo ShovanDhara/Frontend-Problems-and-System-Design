@@ -11,13 +11,21 @@ function yieldToMain() {
 }
 
 async function processItems(items) {
+  const processed = [];
+
   for (let i = 0; i < items.length; i++) {
-    console.log('processed', items[i]);
+    processed.push(items[i]);
     if ((i + 1) % 2 === 0) {
       await yieldToMain();
     }
   }
+
+  return processed;
 }
 
-await processItems(['a', 'b', 'c', 'd']);
-console.log('done');
+const input = ['a', 'b', 'c', 'd'];
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(await processItems(input));

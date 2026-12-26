@@ -28,10 +28,13 @@ function layoutEvents(events) {
   return placed;
 }
 
-console.log(
-  layoutEvents([
-    { id: 'A', start: 9, end: 10 },
-    { id: 'B', start: 9.5, end: 10.5 },
-    { id: 'C', start: 11, end: 12 },
-  ]),
-);
+const input = [
+  { id: 'A', start: 9, end: 10 },
+  { id: 'B', start: 9.5, end: 10.5 },
+  { id: 'C', start: 11, end: 12 },
+];
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(layoutEvents(input));

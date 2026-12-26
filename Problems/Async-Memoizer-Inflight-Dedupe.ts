@@ -11,7 +11,6 @@ function memoizeAsync(fn) {
   return function (...args) {
     const key = JSON.stringify(args);
     if (cache.has(key)) {
-      console.log('reuse', key);
       return cache.get(key);
     }
 
@@ -21,10 +20,17 @@ function memoizeAsync(fn) {
   };
 }
 
+let fetches = 0;
 const loadUser = memoizeAsync(async (id) => {
-  console.log('fetch', id);
+  fetches += 1;
   return { id, name: 'Ada' };
 });
 
-console.log(await loadUser(1));
-console.log(await loadUser(1));
+console.log('Input');
+console.log([1, 1]);
+console.log('Output');
+console.log({
+  first: await loadUser(1),
+  second: await loadUser(1),
+  fetches,
+});

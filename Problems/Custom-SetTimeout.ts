@@ -30,10 +30,15 @@ function clearAllTimeouts() {
   timers.clear();
 }
 
-customSetTimeout(() => console.log('kept'), 20);
-const cancelled = customSetTimeout(() => console.log('should not run'), 20);
+const ran = [];
+customSetTimeout(() => ran.push('kept'), 20);
+const cancelled = customSetTimeout(() => ran.push('should not run'), 20);
 customClearTimeout(cancelled);
 
 await new Promise((resolve) => setTimeout(resolve, 40));
 clearAllTimeouts();
-console.log('pending', timers.size);
+
+console.log('Input');
+console.log(['run kept after 20ms', 'cancel the second timer']);
+console.log('Output');
+console.log({ ran, pending: timers.size });

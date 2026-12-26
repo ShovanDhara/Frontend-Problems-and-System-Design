@@ -36,7 +36,14 @@ class LRUCache {
 const cache = new LRUCache(2);
 cache.set('a', 1);
 cache.set('b', 2);
-console.log(cache.get('a')); // 1
+const first = cache.get('a');
 cache.set('c', 3);
-console.log(cache.get('b')); // undefined
-console.log(cache.get('c')); // 3
+
+console.log('Input');
+console.log(['set a=1', 'set b=2', 'get a', 'set c=3', 'get b', 'get c']);
+console.log('Output');
+console.log({
+  'get a': first,
+  'get b': cache.get('b'),
+  'get c': cache.get('c'),
+});

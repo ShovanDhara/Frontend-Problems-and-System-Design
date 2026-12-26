@@ -15,4 +15,9 @@ function flatten(arr) {
   return result;
 }
 
-console.log(flatten([1, [2, [3, 4]], 5]));
+const input = [1, [2, [3, 4]], 5];
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(flatten(input));

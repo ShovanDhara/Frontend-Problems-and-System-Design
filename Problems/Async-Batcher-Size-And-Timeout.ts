@@ -30,14 +30,18 @@ function createBatcher({ maxSize, maxWait, processBatch }) {
   };
 }
 
+const batches = [];
 const batcher = createBatcher({
   maxSize: 3,
   maxWait: 40,
-  processBatch: (batch) => console.log('batch', batch),
+  processBatch: (batch) => batches.push(batch),
 });
 
-batcher.push(1);
-batcher.push(2);
-batcher.push(3); // flushes because size is 3
-batcher.push(4);
-await new Promise((resolve) => setTimeout(resolve, 60)); // flushes by timeout
+const input = [1, 2, 3, 4];
+for (const item of input) batcher.push(item);
+await new Promise((resolve) => setTimeout(resolve, 60));
+
+console.log('Input');
+console.log({ items: input, maxSize: 3, maxWait: 40 });
+console.log('Output');
+console.log(batches);

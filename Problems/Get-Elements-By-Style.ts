@@ -18,9 +18,13 @@ function getByStyle(root, styles) {
   return found;
 }
 
+const html = '<p style="color: rgb(255, 0, 0)">red</p><p>plain</p>';
 const root = document.createElement('div');
-root.innerHTML = '<p style="color: rgb(255, 0, 0)">red</p><p>plain</p>';
+root.innerHTML = html;
 document.body.appendChild(root);
 
+console.log('Input');
+console.log({ html, style: { color: 'rgb(255, 0, 0)' } });
+console.log('Output');
 console.log(getByStyle(root, { color: 'rgb(255, 0, 0)' }).map((el) => el.textContent));
 root.remove();

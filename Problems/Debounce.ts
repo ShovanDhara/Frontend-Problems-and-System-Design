@@ -20,10 +20,16 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-const log = debounce((msg) => console.log('debounced:', msg), 100);
+const calls = [];
+const log = debounce((msg) => calls.push(msg), 100);
 
 log('a');
 log('b');
 await sleep(150);
 log('c');
 await sleep(150);
+
+console.log('Input');
+console.log(['a', 'b', 'wait', 'c']);
+console.log('Output');
+console.log(calls);

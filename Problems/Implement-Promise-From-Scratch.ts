@@ -27,8 +27,16 @@ class MyPromise {
   }
 }
 
+let output;
 new MyPromise((resolve) => resolve(2))
   .then((value) => value * 3)
-  .then((value) => console.log(value));
+  .then((value) => {
+    output = value;
+  });
 
 await new Promise((resolve) => setTimeout(resolve, 0));
+
+console.log('Input');
+console.log({ start: 2, next: 'multiply by 3' });
+console.log('Output');
+console.log(output);

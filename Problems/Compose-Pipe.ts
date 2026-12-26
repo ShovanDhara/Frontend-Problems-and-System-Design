@@ -14,6 +14,12 @@ function pipe(...fns) {
 
 const double = (n) => n * 2;
 const addOne = (n) => n + 1;
+const input = 3;
 
-console.log(compose(addOne, double)(3)); // 7
-console.log(pipe(double, addOne)(3)); // 7
+console.log('Input');
+console.log({ value: input, compose: 'addOne(double(x))', pipe: 'addOne(double(x))' });
+console.log('Output');
+console.log({
+  compose: compose(addOne, double)(input),
+  pipe: pipe(double, addOne)(input),
+});

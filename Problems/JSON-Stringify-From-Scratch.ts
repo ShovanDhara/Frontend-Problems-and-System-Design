@@ -14,4 +14,9 @@ function stringify(value) {
   return `{${entries.join(',')}}`;
 }
 
-console.log(stringify({ a: 1, b: [true, null, 'hi'] }));
+const input = { a: 1, b: [true, null, 'hi'] };
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(stringify(input));

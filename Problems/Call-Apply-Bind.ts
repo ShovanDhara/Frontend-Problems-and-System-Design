@@ -29,6 +29,11 @@ function greet(greeting) {
   return `${greeting}, ${this.name}`;
 }
 
-console.log(myCall(greet, user, 'Hi'));
-console.log(myApply(greet, user, ['Hello']));
-console.log(myBind(greet, user, 'Hey')());
+console.log('Input');
+console.log({ user, calls: ['Hi', 'Hello', 'Hey'] });
+console.log('Output');
+console.log({
+  call: myCall(greet, user, 'Hi'),
+  apply: myApply(greet, user, ['Hello']),
+  bind: myBind(greet, user, 'Hey')(),
+});

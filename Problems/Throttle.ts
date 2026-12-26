@@ -18,8 +18,14 @@ function throttle(fn, wait) {
   };
 }
 
-const log = throttle((n) => console.log('throttled:', n), 100);
+const calls = [];
+const log = throttle((n) => calls.push(n), 100);
 
 log(1);
 log(2);
 log(3);
+
+console.log('Input');
+console.log([1, 2, 3]);
+console.log('Output');
+console.log(calls);

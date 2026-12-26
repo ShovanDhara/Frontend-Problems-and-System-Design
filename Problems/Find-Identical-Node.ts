@@ -29,4 +29,8 @@ rootB.innerHTML = html;
 
 const nodeA = rootA.querySelectorAll('li')[1];
 const nodeB = findIdenticalNode(rootA, rootB, nodeA);
-console.log(nodeB.textContent); // b
+
+console.log('Input');
+console.log({ html, nodeInA: nodeA.textContent });
+console.log('Output');
+console.log(nodeB.textContent);

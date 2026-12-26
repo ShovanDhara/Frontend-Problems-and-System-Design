@@ -21,13 +21,10 @@ async function mapAsyncLimit(items, mapper, limit) {
   return results;
 }
 
-const results = await mapAsyncLimit(
-  [1, 2, 3, 4],
-  async (n) => {
-    console.log('work', n);
-    return n * 2;
-  },
-  2,
-);
+const input = [1, 2, 3, 4];
+const results = await mapAsyncLimit(input, async (n) => n * 2, 2);
 
+console.log('Input');
+console.log({ items: input, limit: 2 });
+console.log('Output');
 console.log(results);

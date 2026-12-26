@@ -14,12 +14,18 @@ function cancellableFetch(url) {
   };
 }
 
-const request = cancellableFetch('https://httpbin.org/delay/2');
+const input = { url: 'https://httpbin.org/delay/2', cancel: true };
+const request = cancellableFetch(input.url);
 request.cancel();
+
+console.log('Input');
+console.log(input);
 
 try {
   await request.promise;
+  console.log('Output');
   console.log('finished');
 } catch (error) {
-  console.log('cancelled', error.name);
+  console.log('Output');
+  console.log(`cancelled ${error.name}`);
 }

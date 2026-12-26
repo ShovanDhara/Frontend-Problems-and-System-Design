@@ -13,5 +13,8 @@ function curry(fn) {
 }
 
 const add = curry((a, b, c) => a + b + c);
-console.log(add(1)(2)(3));
-console.log(add(1, 2)(3));
+
+console.log('Input');
+console.log(['add(1)(2)(3)', 'add(1, 2)(3)']);
+console.log('Output');
+console.log([add(1)(2)(3), add(1, 2)(3)]);

@@ -14,10 +14,13 @@ function sortUsers(users) {
   });
 }
 
-console.log(
-  sortUsers([
-    { id: 3, name: 'Lin' },
-    { id: 1, name: null },
-    { id: 2, name: 'Ada' },
-  ]),
-);
+const input = [
+  { id: 3, name: 'Lin' },
+  { id: 1, name: null },
+  { id: 2, name: 'Ada' },
+];
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(sortUsers(input));

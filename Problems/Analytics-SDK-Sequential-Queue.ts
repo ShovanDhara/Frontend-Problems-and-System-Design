@@ -10,6 +10,8 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+const sent = [];
+
 class Analytics {
   constructor() {
     this.queue = [];
@@ -27,7 +29,7 @@ class Analytics {
 
     while (this.queue.length) {
       const name = this.queue.shift();
-      console.log('send', name);
+      sent.push(name);
       await delay(20);
     }
 
@@ -36,7 +38,11 @@ class Analytics {
 }
 
 const sdk = new Analytics();
-sdk.logEvent('open');
-sdk.logEvent('click');
-sdk.logEvent('close');
+const input = ['open', 'click', 'close'];
+for (const name of input) sdk.logEvent(name);
 await delay(80);
+
+console.log('Input');
+console.log(input);
+console.log('Output');
+console.log(sent);

@@ -20,9 +20,16 @@ async function fetchWithTimeout(url, timeout) {
   }
 }
 
+const input = { url: 'https://httpbin.org/delay/0', timeout: 2000 };
+
+console.log('Input');
+console.log(input);
+
 try {
-  const response = await fetchWithTimeout('https://httpbin.org/delay/0', 2000);
-  console.log('status', response.status);
+  const response = await fetchWithTimeout(input.url, input.timeout);
+  console.log('Output');
+  console.log({ status: response.status });
 } catch (error) {
+  console.log('Output');
   console.log(error.message);
 }

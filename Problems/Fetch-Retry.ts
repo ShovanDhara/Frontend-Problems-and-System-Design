@@ -19,7 +19,6 @@ async function fetchWithRetry(url, retries = 3) {
     } catch (error) {
       lastError = error;
       if (attempt < retries) {
-        console.log('retry', attempt + 1);
         await sleep(50 * 2 ** attempt);
       }
     }
@@ -28,9 +27,16 @@ async function fetchWithRetry(url, retries = 3) {
   throw lastError;
 }
 
+const input = { url: 'https://httpbin.org/status/200', retries: 2 };
+
+console.log('Input');
+console.log(input);
+
 try {
-  const response = await fetchWithRetry('https://httpbin.org/status/200', 2);
-  console.log('status', response.status);
+  const response = await fetchWithRetry(input.url, input.retries);
+  console.log('Output');
+  console.log({ status: response.status });
 } catch (error) {
-  console.log('failed', error.message);
+  console.log('Output');
+  console.log(error.message);
 }

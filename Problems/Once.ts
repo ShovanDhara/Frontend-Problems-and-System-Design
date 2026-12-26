@@ -21,10 +21,9 @@ function once(fn) {
   };
 }
 
-const setup = once((name) => {
-  console.log('setup', name);
-  return 'done';
-});
+const setup = once((name) => `ready:${name}`);
 
-console.log(setup('app'));
-console.log(setup('app'));
+console.log('Input');
+console.log(['app', 'app']);
+console.log('Output');
+console.log([setup('app'), setup('app')]);
