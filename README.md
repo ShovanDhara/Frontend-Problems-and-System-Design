@@ -18,6 +18,16 @@ vp dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
+## Host on GitHub Pages
+
+The practice app is published at [https://shovandhara.github.io/learn/](https://shovandhara.github.io/learn/).
+
+```bash
+npm run deploy:learn
+```
+
+That builds with `base: '/learn/'` and copies `dist/` into `../shovandhara.github.io/learn`. Commit and push the Pages repo to publish.
+
 ## Add a problem
 
 1. Create one file per problem under `Problems/` or `System Design/`, for example `Problems/Debounce.ts`.

@@ -115,6 +115,11 @@ export function App() {
 
   return (
     <main className="app">
+      {import.meta.env.BASE_URL !== '/' ? (
+        <p className="site-link">
+          <a href="/">← Portfolio</a>
+        </p>
+      ) : null}
       <h1>Problems</h1>
       <form className="problem-picker" onSubmit={onSearchSubmit}>
         <label>

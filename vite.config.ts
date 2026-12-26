@@ -1,7 +1,10 @@
 import { defineConfig, lazyPlugins } from 'vite-plus';
 import react from '@vitejs/plugin-react';
 
+const learnBase = process.env.LEARN_BASE === '1' ? '/learn/' : '/';
+
 export default defineConfig({
+  base: learnBase,
   staged: {
     '*': 'vp check --fix',
   },

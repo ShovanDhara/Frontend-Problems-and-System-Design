@@ -8,4 +8,4 @@ vp dev
 
 Pick a file from the problem list. Open Sources and set breakpoints.
 
-React files render on the page. Plain `.ts` files print their demo output under the picker.
+Each problem page shows the snippet, then the input and output. React files render the live widget under Output.

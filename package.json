@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp check && tsc --noEmit && vp build",
+    "build:learn": "LEARN_BASE=1 vp check && tsc --noEmit && LEARN_BASE=1 vp build",
+    "deploy:learn": "npm run build:learn && node scripts/copy-learn.mjs",
     "preview": "vp preview",
+    "preview:learn": "LEARN_BASE=1 vp preview",
     "typecheck": "tsc --noEmit",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
