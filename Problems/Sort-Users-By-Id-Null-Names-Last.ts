@@ -12,16 +12,22 @@
  * Returns a new array sorted by name presence, then by id.
  */
 function sortUsers(users) {
-  return [...users].sort((a, b) => {
-    const aMissing = !a.name;
-    const bMissing = !b.name;
+  const validUsers = [];
+  const invalidUsers = [];
 
-    // If only one user is missing a name, send that user to the end.
-    if (aMissing !== bMissing) return aMissing ? 1 : -1;
+  for (const user of users) {
+    if (user.name == null) {
+      invalidUsers.push(user);
+    } else {
+      validUsers.push(user);
+    }
+  }
 
-    // Both have names, or both are missing names: order by id.
-    return a.id - b.id;
-  });
+  validUsers.sort((a, b) => Number(a.id) - Number(b.id));
+
+  const sortedUsers = [...validUsers, ...invalidUsers];
+
+  return sortedUsers;
 }
 
 const input = [
