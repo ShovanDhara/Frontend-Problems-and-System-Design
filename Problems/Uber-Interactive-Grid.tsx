@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 
+// Problem: Uber interactive grid
+// Activate all 3 x 3 grid cells. They deactivate one by one in reverse order.
+//
+// How it works:
+// activeCells stores the current state and activationOrder stores the click order.
+// When all cells are active, timers remove the last clicked cell first.
+
 const GRID_SIZE = 3;
 const TOTAL_CELLS = GRID_SIZE * GRID_SIZE;
 const DEACTIVATION_DELAY = 500;
 
-export default function App() {
+export default function UberInteractiveGrid() {
   // Tracks currently activated cells.
   const [activeCells, setActiveCells] = useState<number[]>([]);
 
@@ -62,29 +69,80 @@ export default function App() {
   }, [isDeactivating, activationOrder]);
 
   return (
-    <div className="grid-container">
-      <div className="grid">
-        {Array.from({ length: TOTAL_CELLS }, (_, index) => (
-          <button
-            key={index}
-            className={activeCells.includes(index) ? 'cell active' : 'cell'}
-            disabled={isDeactivating}
-            onClick={() => handleCellClick(index)}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
+    <div className="grid-container" style={{ display: 'grid', gap: 16 }}>
+      <section className="io-block">
+        <h2>Input</h2>
+        <pre>
+          {JSON.stringify(
+            {
+              gridSize: GRID_SIZE,
+              totalCells: TOTAL_CELLS,
+              deactivationDelayMs: DEACTIVATION_DELAY,
+              deactivationMode: 'reverse activation order',
+            },
+            null,
+            2,
+          )}
+        </pre>
+      </section>
 
-      <button
-        onClick={() => {
-          setActiveCells([]);
-          setActivationOrder([]);
-          setIsDeactivating(false);
-        }}
-      >
-        Reset
-      </button>
+      <section className="io-block">
+        <h2>Grid</h2>
+        <div
+          className="grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${GRID_SIZE}, 48px)`,
+            gap: 8,
+          }}
+        >
+          {Array.from({ length: TOTAL_CELLS }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              disabled={isDeactivating}
+              onClick={() => handleCellClick(index)}
+              style={{
+                height: 48,
+                border: '1px solid #a1a1aa',
+                background: activeCells.includes(index) ? '#22c55e' : '#e5e7eb',
+              }}
+            >
+              {index + 1}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setActiveCells([]);
+            setActivationOrder([]);
+            setIsDeactivating(false);
+          }}
+        >
+          Reset
+        </button>
+      </section>
+
+      <section className="io-block">
+        <h2>Output</h2>
+        <pre>
+          {JSON.stringify(
+            {
+              activeCells,
+              activationOrder,
+              status: isDeactivating
+                ? 'Deactivating in reverse order'
+                : activeCells.length === TOTAL_CELLS
+                  ? 'Grid complete'
+                  : 'Waiting for activation',
+            },
+            null,
+            2,
+          )}
+        </pre>
+      </section>
     </div>
   );
 }
