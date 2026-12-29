@@ -1,65 +1,112 @@
 // Problem: Nested checkboxes
-// Checking a parent checks all children.
-// If only some children are checked, the parent is indeterminate.
+// Checking a parent checks all descendants.
+// If only some descendants are checked, the parent is indeterminate.
 //
 // How it works:
-// Child checked state lives in an object. The parent is checked when every
-// child is checked, and indeterminate when some but not all are checked.
+// Selection is stored by node ID. Recursive status calculations support
+// parents at any depth and keep all descendants synchronized.
 
 import { useState } from 'react';
 
-const TREE = {
+type TreeNode = {
+  id: string;
+  label: string;
+  children?: TreeNode[];
+};
+
+const TREE: TreeNode = {
   id: 'all',
   label: 'All',
   children: [
-    { id: 'docs', label: 'Docs' },
-    { id: 'photos', label: 'Photos' },
+    {
+      id: 'docs',
+      label: 'Docs',
+      children: [
+        { id: 'work', label: 'Work' },
+        { id: 'personal', label: 'Personal' },
+      ],
+    },
+    {
+      id: 'photos',
+      label: 'Photos',
+      children: [
+        {
+          id: 'travel',
+          label: 'Travel',
+          children: [
+            { id: 'summer', label: 'Summer' },
+            { id: 'winter', label: 'Winter' },
+          ],
+        },
+        { id: 'family', label: 'Family' },
+      ],
+    },
   ],
 };
 
-/**
- * A parent checkbox that controls two child checkboxes.
- */
-export function NestedCheckboxes() {
-  const [checked, setChecked] = useState({ docs: false, photos: false });
-  const values = Object.values(checked);
+function getDescendantIds(node: TreeNode): string[] {
+  return [node.id, ...(node.children ?? []).flatMap((child) => getDescendantIds(child))];
+}
 
-  // Parent is fully on only when every child is on.
-  const allOn = values.every(Boolean);
-
-  // Parent is mixed when at least one child is on, but not all.
-  const someOn = values.some(Boolean);
+function CheckboxNode({
+  node,
+  checked,
+  onToggle,
+}: {
+  node: TreeNode;
+  checked: Set<string>;
+  onToggle: (node: TreeNode) => void;
+}) {
+  const descendants = getDescendantIds(node);
+  const checkedCount = descendants.filter((id) => checked.has(id)).length;
+  const allChecked = checkedCount === descendants.length;
+  const someChecked = checkedCount > 0 && !allChecked;
 
   return (
-    <section>
+    <div>
       <label>
         <input
           type="checkbox"
-          checked={allOn}
+          checked={allChecked}
           ref={(el) => {
             // indeterminate is a DOM property, not a React attribute.
-            if (el) el.indeterminate = someOn && !allOn;
+            if (el) el.indeterminate = someChecked;
           }}
-          onChange={(event) =>
-            setChecked({ docs: event.target.checked, photos: event.target.checked })
-          }
+          onChange={() => onToggle(node)}
         />
-        {TREE.label}
+        {node.label}
       </label>
-      <div style={{ marginLeft: 16 }}>
-        {TREE.children.map((child) => (
-          <label key={child.id} style={{ display: 'block' }}>
-            <input
-              type="checkbox"
-              checked={checked[child.id]}
-              onChange={(event) =>
-                setChecked((current) => ({ ...current, [child.id]: event.target.checked }))
-              }
-            />
-            {child.label}
-          </label>
-        ))}
-      </div>
+      {node.children?.length ? (
+        <div style={{ marginLeft: 16 }}>
+          {node.children.map((child) => (
+            <CheckboxNode key={child.id} node={child} checked={checked} onToggle={onToggle} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function NestedCheckboxes() {
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+
+  const toggleNode = (node: TreeNode) => {
+    const descendants = getDescendantIds(node);
+    const allChecked = descendants.every((id) => checked.has(id));
+
+    setChecked((current) => {
+      const next = new Set(current);
+      for (const id of descendants) {
+        if (allChecked) next.delete(id);
+        else next.add(id);
+      }
+      return next;
+    });
+  };
+
+  return (
+    <section>
+      <CheckboxNode node={TREE} checked={checked} onToggle={toggleNode} />
     </section>
   );
 }
