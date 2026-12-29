@@ -2,18 +2,12 @@ import type { ComponentType } from 'react';
 
 export type ProblemModule = Record<string, unknown>;
 
-const modules = import.meta.glob<ProblemModule>([
-  '../Problems/**/*.{ts,tsx,js,jsx}',
-  '../System Design/**/*.{ts,tsx,js,jsx}',
-]);
+const modules = import.meta.glob<ProblemModule>(['../problems/**/*.{ts,tsx,js,jsx}']);
 
-const sources = import.meta.glob<string>(
-  ['../Problems/**/*.{ts,tsx,js,jsx}', '../System Design/**/*.{ts,tsx,js,jsx}'],
-  {
-    query: '?raw',
-    import: 'default',
-  },
-);
+const sources = import.meta.glob<string>(['../problems/**/*.{ts,tsx,js,jsx}'], {
+  query: '?raw',
+  import: 'default',
+});
 
 export function listProblems(): string[] {
   return Object.keys(modules)
