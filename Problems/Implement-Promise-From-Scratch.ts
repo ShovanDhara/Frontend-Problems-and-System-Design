@@ -59,4 +59,4 @@ await new Promise((resolve) => setTimeout(resolve, 0));
 console.log('Input');
 console.log({ start: 2, next: 'multiply by 3' });
 console.log('Output');
-console.log(output);
+console.log(output); // 6

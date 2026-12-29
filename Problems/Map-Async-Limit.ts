@@ -35,4 +35,4 @@ const results = await mapAsyncLimit(input, async (n) => n * 2, 2);
 console.log('Input');
 console.log({ items: input, limit: 2 });
 console.log('Output');
-console.log(results);
+console.log(results); // [2, 4, 6, 8]

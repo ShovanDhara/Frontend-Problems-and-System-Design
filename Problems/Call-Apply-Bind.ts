@@ -53,4 +53,4 @@ console.log({
   call: myCall(greet, user, 'Hi'),
   apply: myApply(greet, user, ['Hello']),
   bind: myBind(greet, user, 'Hey')(),
-});
+}); // { call: "Hi, Ada", apply: "Hello, Ada", bind: "Hey, Ada" }

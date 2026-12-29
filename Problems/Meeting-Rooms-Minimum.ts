@@ -75,6 +75,6 @@ const intervals: Interval[] = [
 console.log('Input');
 console.log(intervals);
 console.log('Merged Intervals');
-console.log(mergeIntervals(intervals));
+console.log(mergeIntervals(intervals)); // [{ start: 1, end: 6 }, { start: 7, end: 10 }]
 console.log('Minimum Rooms');
-console.log(minimumMeetingRooms(intervals));
+console.log(minimumMeetingRooms(intervals)); // 2

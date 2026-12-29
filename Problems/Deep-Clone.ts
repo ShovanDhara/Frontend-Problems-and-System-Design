@@ -38,4 +38,4 @@ copy.tags.push('ts');
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(copy);
+console.log(copy); // { user: { name: "Lin" }, tags: ["js", "ts"] }

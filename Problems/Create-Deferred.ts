@@ -35,4 +35,4 @@ deferred.resolve('ready');
 console.log('Input');
 console.log('resolve("ready")');
 console.log('Output');
-console.log(await deferred.promise);
+console.log(await deferred.promise); // "ready"

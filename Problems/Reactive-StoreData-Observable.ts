@@ -49,4 +49,4 @@ store.set('name', 'Lin');
 console.log('Input');
 console.log(['Ada', 'Lin']);
 console.log('Output');
-console.log(updates);
+console.log(updates); // ["Ada", "Lin"]

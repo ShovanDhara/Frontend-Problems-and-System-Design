@@ -67,4 +67,4 @@ for (const word of words) trie.insert(word);
 console.log('Input');
 console.log({ words, prefix });
 console.log('Output');
-console.log(trie.search(prefix));
+console.log(trie.search(prefix)); // ["cat", "car"]

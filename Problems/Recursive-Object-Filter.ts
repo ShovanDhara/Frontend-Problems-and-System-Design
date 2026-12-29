@@ -38,4 +38,4 @@ const input = { a: 1, b: { c: 2, d: 0 } };
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(filterObject(input, (value) => value > 1));
+console.log(filterObject(input, (value) => value > 1)); // { b: { c: 2 } }

@@ -45,4 +45,4 @@ const examples = [
 console.log('Input');
 console.log(examples);
 console.log('Output');
-console.log(examples.map((args) => classnames(...args)));
+console.log(examples.map((args) => classnames(...args))); // ["btn primary", "btn active", "btn lg wide"]

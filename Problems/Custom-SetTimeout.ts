@@ -56,4 +56,4 @@ clearAllTimeouts();
 console.log('Input');
 console.log(['run kept after 20ms', 'cancel the second timer']);
 console.log('Output');
-console.log({ ran, pending: timers.size });
+console.log({ ran, pending: timers.size }); // { ran: ["kept"], pending: 0 }

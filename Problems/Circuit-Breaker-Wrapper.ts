@@ -67,4 +67,4 @@ output.push({ step: 'retry', result: await callApi() });
 console.log('Input');
 console.log(['fail', 'fail', 'fail', 'wait', 'success']);
 console.log('Output');
-console.log(output);
+console.log(output); // [{ step: 1, error: "fail" }, { step: 2, error: "fail" }, { step: 3, error: "circuit open" }, { step: "retry", result: "ok" }]

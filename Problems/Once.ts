@@ -38,4 +38,4 @@ const setup = once((name) => `ready:${name}`);
 console.log('Input');
 console.log(['app', 'app']);
 console.log('Output');
-console.log([setup('app'), setup('app')]);
+console.log([setup('app'), setup('app')]); // ["ready:app", "ready:app"]

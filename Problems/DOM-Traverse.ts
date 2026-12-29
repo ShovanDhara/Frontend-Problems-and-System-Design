@@ -40,4 +40,4 @@ bfs(root, (el) => bfsTags.push(el.tagName));
 console.log('Input');
 console.log(html);
 console.log('Output');
-console.log({ dfs: dfsTags, bfs: bfsTags });
+console.log({ dfs: dfsTags, bfs: bfsTags }); // { dfs: ["DIV", "SECTION", "P", "P", "SPAN"], bfs: ["DIV", "SECTION", "SPAN", "P", "P"] }

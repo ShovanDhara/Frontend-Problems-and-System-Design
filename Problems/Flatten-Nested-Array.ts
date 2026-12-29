@@ -31,4 +31,4 @@ const input = [1, [2, [3, 4]], 5];
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(flatten(input));
+console.log(flatten(input)); // [1, 2, 3, 4, 5]

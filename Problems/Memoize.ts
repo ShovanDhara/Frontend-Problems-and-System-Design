@@ -42,4 +42,4 @@ console.log([
   [2, 3],
 ]);
 console.log('Output');
-console.log([add(1, 2), add(1, 2), add(2, 3)]);
+console.log([add(1, 2), add(1, 2), add(2, 3)]); // [3, 3, 5]

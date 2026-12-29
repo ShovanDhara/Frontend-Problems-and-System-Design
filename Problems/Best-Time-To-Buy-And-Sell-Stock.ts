@@ -46,6 +46,6 @@ const prices = [6, 8, 1, 2, 30, 19];
 console.log('Input');
 console.log(prices);
 console.log('Maximum Profit');
-console.log(maxProfit(prices));
+console.log(maxProfit(prices)); // 29
 console.log('Profit Made On Day');
-console.log(maxProfitDay(prices));
+console.log(maxProfitDay(prices)); // 5

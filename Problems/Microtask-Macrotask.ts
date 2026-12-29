@@ -31,4 +31,4 @@ await new Promise((resolve) => {
 console.log('Input');
 console.log(['sync log', 'promise log', 'timeout log']);
 console.log('Output');
-console.log(order);
+console.log(order); // ["1. sync", "2. promise", "3. timeout"]

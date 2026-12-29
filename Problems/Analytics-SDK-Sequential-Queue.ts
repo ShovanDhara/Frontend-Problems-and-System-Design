@@ -59,4 +59,4 @@ await delay(80);
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(sent);
+console.log(sent); // ["open", "click", "close"]

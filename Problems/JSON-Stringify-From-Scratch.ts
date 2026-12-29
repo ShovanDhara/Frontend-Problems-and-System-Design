@@ -31,4 +31,4 @@ const input = { a: 1, b: [true, null, 'hi'] };
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(stringify(input));
+console.log(stringify(input)); // '{"a":1,"b":[true,null,"hi"]}'

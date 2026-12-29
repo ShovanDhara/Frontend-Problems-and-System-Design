@@ -44,4 +44,4 @@ const input = {
 console.log('Input');
 console.log({ A: [], B: [], C: ['A', 'B'] });
 console.log('Output');
-console.log(await runTasks(input));
+console.log(await runTasks(input)); // ["A", "B", "A", "B", "C"]

@@ -70,4 +70,4 @@ console.log({
   'get a': first,
   'get b': cache.get('b'),
   'get c': cache.get('c'),
-});
+}); // { "get a": 1, "get b": undefined, "get c": 3 }

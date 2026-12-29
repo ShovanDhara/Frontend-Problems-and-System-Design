@@ -48,4 +48,4 @@ const input = [
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(layoutEvents(input));
+console.log(layoutEvents(input)); // [{ id: "A", start: 9, end: 10, column: 0, columns: 2 }, { id: "B", start: 9.5, end: 10.5, column: 1, columns: 2 }, { id: "C", start: 11, end: 12, column: 0, columns: 1 }]

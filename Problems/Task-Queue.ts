@@ -63,4 +63,4 @@ const output = await Promise.all(input.map((label) => queue.add(wait(label, 30))
 console.log('Input');
 console.log({ tasks: input, limit: 2 });
 console.log('Output');
-console.log(output);
+console.log(output); // ["a", "b", "c"]

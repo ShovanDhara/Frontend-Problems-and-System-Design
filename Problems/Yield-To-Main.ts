@@ -40,4 +40,4 @@ const input = ['a', 'b', 'c', 'd'];
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(await processItems(input));
+console.log(await processItems(input)); // ["a", "b", "c", "d"]

@@ -36,8 +36,8 @@ console.log(input);
 try {
   const response = await fetchWithTimeout(input.url, input.timeout);
   console.log('Output');
-  console.log({ status: response.status });
+  console.log({ status: response.status }); // { status: 200 }
 } catch (error) {
   console.log('Output');
-  console.log(error.message);
+  console.log(error.message); // Error message
 }

@@ -34,4 +34,4 @@ console.log('Output');
 console.log({
   compose: compose(addOne, double)(input),
   pipe: pipe(double, addOne)(input),
-});
+}); // { compose: 7, pipe: 7 }

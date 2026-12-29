@@ -43,8 +43,8 @@ console.log(input);
 try {
   const response = await fetchWithRetry(input.url, input.retries);
   console.log('Output');
-  console.log({ status: response.status });
+  console.log({ status: response.status }); // { status: 200 }
 } catch (error) {
   console.log('Output');
-  console.log(error.message);
+  console.log(error.message); // Error message
 }

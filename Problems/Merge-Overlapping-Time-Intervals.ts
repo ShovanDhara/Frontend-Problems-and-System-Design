@@ -39,4 +39,4 @@ const input = [
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(mergeIntervals(input));
+console.log(mergeIntervals(input)); // [[1, 6], [8, 10]]

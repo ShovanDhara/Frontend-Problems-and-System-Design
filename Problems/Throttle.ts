@@ -39,4 +39,4 @@ log(3);
 console.log('Input');
 console.log([1, 2, 3]);
 console.log('Output');
-console.log(calls);
+console.log(calls); // [1]

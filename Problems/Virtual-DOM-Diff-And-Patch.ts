@@ -50,4 +50,4 @@ update(host, first, second);
 console.log('Input');
 console.log({ first, second });
 console.log('Output');
-console.log({ before, after: host.innerHTML });
+console.log({ before, after: host.innerHTML }); // { before: '<p id="msg">hello</p>', after: '<p id="msg">hello world</p>' }

@@ -66,4 +66,4 @@ store.rollback();
 console.log('Input');
 console.log(['set a=1', 'begin', 'set a=2', 'get a', 'rollback', 'get a']);
 console.log('Output');
-console.log({ during, afterRollback: store.get('a') });
+console.log({ during, afterRollback: store.get('a') }); // { during: 2, afterRollback: 1 }

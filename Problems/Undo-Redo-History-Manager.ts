@@ -59,4 +59,4 @@ history.push('hello world');
 console.log('Input');
 console.log(['push hello', 'push hello world', 'undo', 'redo']);
 console.log('Output');
-console.log({ undo: history.undo(), redo: history.redo() });
+console.log({ undo: history.undo(), redo: history.redo() }); // { undo: "hello", redo: "hello world" }

@@ -32,4 +32,4 @@ root.innerHTML = html;
 console.log('Input');
 console.log({ html, className: 'item' });
 console.log('Output');
-console.log(getByClassName(root, 'item').map((el) => el.textContent));
+console.log(getByClassName(root, 'item').map((el) => el.textContent)); // ["one", "two"]

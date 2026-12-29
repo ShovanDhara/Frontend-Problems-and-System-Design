@@ -56,4 +56,4 @@ await new Promise((resolve) => setTimeout(resolve, 60));
 console.log('Input');
 console.log({ items: input, maxSize: 3, maxWait: 40 });
 console.log('Output');
-console.log(batches);
+console.log(batches); // [[1, 2, 3], [4]]

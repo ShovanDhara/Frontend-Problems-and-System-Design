@@ -41,4 +41,4 @@ console.log('Output');
 console.log({
   same: deepEqual(same[0], same[1]),
   different: deepEqual(different[0], different[1]),
-});
+}); // { same: true, different: false }

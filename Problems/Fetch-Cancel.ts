@@ -33,8 +33,8 @@ console.log(input);
 try {
   await request.promise;
   console.log('Output');
-  console.log('finished');
+  console.log('finished'); // "finished"
 } catch (error) {
   console.log('Output');
-  console.log(`cancelled ${error.name}`);
+  console.log(`cancelled ${error.name}`); // "cancelled AbortError"
 }

@@ -39,4 +39,4 @@ const input = [
 console.log('Input');
 console.log(input);
 console.log('Output');
-console.log(sortUsers(input));
+console.log(sortUsers(input)); // [{ id: 2, name: "Ada" }, { id: 3, name: "Lin" }, { id: 1, name: null }]

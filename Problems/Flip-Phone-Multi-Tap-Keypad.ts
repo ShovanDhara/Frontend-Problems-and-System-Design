@@ -61,4 +61,4 @@ console.log('Output');
 console.log({
   first: typeMessage(first),
   second: typeMessage(second),
-});
+}); // { first: "ba", second: "i" }

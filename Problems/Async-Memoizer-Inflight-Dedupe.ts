@@ -41,4 +41,4 @@ console.log({
   first: await loadUser(1),
   second: await loadUser(1),
   fetches,
-});
+}); // { first: { id: 1, name: "Ada" }, second: { id: 1, name: "Ada" }, fetches: 1 }

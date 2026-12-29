@@ -51,4 +51,4 @@ await new Promise((resolve) => setTimeout(resolve, 60));
 console.log('Input');
 console.log(['A (slow)', 'B (fast)']);
 console.log('Output');
-console.log(output);
+console.log(output); // ["A", "B"]

@@ -47,4 +47,4 @@ await sleep(150);
 console.log('Input');
 console.log(['a', 'b', 'wait', 'c']);
 console.log('Output');
-console.log(calls);
+console.log(calls); // ["b", "c"]

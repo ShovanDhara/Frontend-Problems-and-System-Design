@@ -59,4 +59,4 @@ await driver.pick('Ada').drive('airport').drop().run();
 console.log('Input');
 console.log(['pick Ada', 'drive airport', 'drop']);
 console.log('Output');
-console.log(driver.log);
+console.log(driver.log); // ["pick Ada", "drive airport", "drop"]

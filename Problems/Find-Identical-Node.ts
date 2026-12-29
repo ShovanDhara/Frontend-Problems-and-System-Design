@@ -42,4 +42,4 @@ const nodeB = findIdenticalNode(rootA, rootB, nodeA);
 console.log('Input');
 console.log({ html, nodeInA: nodeA.textContent });
 console.log('Output');
-console.log(nodeB.textContent);
+console.log(nodeB.textContent); // "b"
